@@ -964,7 +964,20 @@
     return '서로 다른 결이 강한 인연입니다. 애정만으로 밀어붙이기보다 거리와 규칙을 정하는 것이 오래 가는 길입니다.';
   }
 
+  /* 무료 상태의 궁합은 소개와 잠금 안내만 보여 준다.
+     점수·등급·‘쉽게 말하면’ 요약·상세 해설은 초대코드 인증 전에는 절대 노출하지 않는다. */
+  function compatLockHTML() {
+    return '<div class="card lock-teaser compat-lock">' +
+      '<div class="lt-top">' + lockBadgeHTML('지인 전용') + '<span class="lt-count">궁합 전체 잠금</span></div>' +
+      '<h3>궁합은 지인 초대코드 인증 후 이용할 수 있어요</h3>' +
+      '<p>두 사람의 중심 기운(일간)과 배우자 자리(일지), 오행이 어떻게 맞물리는지 — 점수와 등급, 풀어 쓴 해설까지 초대코드 하나로 모두 열립니다.</p>' +
+      gateButtonHTML('초대코드 입력') +
+      '<span class="lock-note">추후 유료 리포트 오픈 예정</span>' +
+      '</div>';
+  }
+
   function compatResultHTML(a, b, res, partnerName) {
+    if (!G.isUnlocked()) return compatLockHTML();
     var aDay = E.STEMS[a.pillars.day.stem] + E.BRANCHES[a.pillars.day.branch];
     var bDay = E.STEMS[b.pillars.day.stem] + E.BRANCHES[b.pillars.day.branch];
     var myName = (state.profiles.filter(function (p) { return p.id === state.activeId; })[0] || {}).name || '나';
@@ -979,17 +992,11 @@
       '<div class="compat-pair">' + esc(myName) + ' ' + aDay + ' · ' + esc(bName) + ' ' + bDay + '</div>' +
       '<div class="easy-summary" style="text-align:left;margin-top:13px"><span class="es-label">쉽게 말하면</span><p><b>' + esc(myName) + '</b> 님과 <b>' + esc(bName) + '</b> 님은 <b>' + esc(res.grade) + '</b>이에요. ' + compatAdvice(res.score) + '</p></div>' +
       '</div>' +
-      (G.isUnlocked()
-        ? '<div class="compat-detail">' + res.detail.map(function (d) {
-          return '<div class="cd"><b>' + esc(d.title) + '</b><p>' + esc(d.text) + '</p></div>';
-        }).join('') +
-        '<div class="cd"><b>한마디</b><p>' + compatAdvice(res.score) + '</p></div>' +
-        '</div>'
-        : lockCardHTML({
-          title: '궁합 상세 해설은 지인 전용입니다',
-          desc: '점수와 등급은 무료로 볼 수 있어요. 두 사람의 중심 기운(일간)·배우자 자리(일지)·오행이 어떻게 맞물리는지 풀어 쓴 해설은 초대코드로 열립니다.',
-          label: '초대코드로 상세 해설 열기'
-        }));
+      '<div class="compat-detail">' + res.detail.map(function (d) {
+        return '<div class="cd"><b>' + esc(d.title) + '</b><p>' + esc(d.text) + '</p></div>';
+      }).join('') +
+      '<div class="cd"><b>한마디</b><p>' + compatAdvice(res.score) + '</p></div>' +
+      '</div>';
     return h;
   }
 
@@ -1035,6 +1042,20 @@
 
   function renderCompat() {
     var me = activeProfile();
+
+    // 1) 궁합 소개 (짧게) — 잠금 상태에서도 무엇을 얻는 기능인지까지만 알린다.
+    var intro = '<div class="card"><div class="sec-head"><h2>궁합</h2><span class="hint">중심 기운 · 배우자 자리 · 오행</span></div>' +
+      '<p class="pillar-note" style="margin-top:2px">궁합은 두 사람의 중심 기운(일간)과 배우자 자리(일지), 오행이 서로 어떻게 맞는지로 봅니다. ' +
+      '가족·지인을 MY 탭에 저장해 두면 저장된 사람끼리, 또는 상대의 생년월일만 넣어 바로 견줄 수 있어요.</p>' +
+      (G.isUnlocked() ? '' : '<p class="pillar-note">궁합 점수·등급·요약·상세 해설은 지인 초대코드 인증 후 열립니다.</p>') +
+      '</div>';
+
+    // 2) 무료 상태: 소개 카드 + 잠금 안내 카드만. 상대 선택·입력 폼도 결과도 내보내지 않는다.
+    if (!G.isUnlocked()) {
+      $('#view-compat').innerHTML = intro + compatLockHTML();
+      return;
+    }
+
     var others = state.profiles.filter(function (p) { return p.id !== me.id; });
     var partner = compatPartner();
 
@@ -1047,10 +1068,9 @@
     picker += '<button class="pick' + (state.compat.mode === 'manual' ? ' is-on' : '') + '" type="button" data-action="pick-partner" data-mode="manual">' +
       '<span class="pa">+</span>직접 입력</button>';
 
-    var h = '';
-    h += '<div class="card"><div class="sec-head"><h2>궁합</h2><span class="hint">' + esc(me.name || '나') + ' 님 기준</span></div>' +
+    var h = intro;
+    h += '<div class="card"><div class="sec-head"><h2>견줄 사람</h2><span class="hint">' + esc(me.name || '나') + ' 님 기준</span></div>' +
       '<div class="picker">' + picker + '</div>' +
-      '<p class="pillar-note" style="margin-top:2px">저장된 사람을 고르거나, 상대의 생년월일을 바로 넣어 비교할 수 있어요. 궁합은 두 사람의 중심 기운(일간)과 배우자 자리(일지), 오행이 서로 어떻게 맞는지로 봅니다.</p>' +
       '</div>';
 
     if (state.compat.mode === 'manual') {
