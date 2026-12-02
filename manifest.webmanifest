@@ -1,0 +1,21 @@
+{
+  "name": "천명(天命) · 수묵 사주",
+  "short_name": "천명 사주",
+  "description": "만세력으로 읽는 나의 사주와 평생 운세. 모든 계산은 기기 안에서, 입력값은 브라우저에만.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F5F1E8",
+  "theme_color": "#F5F1E8",
+  "icons": [
+    {
+      "src": "images/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

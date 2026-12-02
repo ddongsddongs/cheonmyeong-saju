@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F5F1E8">
+<meta name="description" content="천명(天命) · 수묵 사주 — 만세력으로 읽는 나의 사주와 평생 운세. 생년월일만 넣으면 기기 안에서 바로 펼쳐집니다.">
+<meta name="robots" content="index,follow">
+<title>천명(天命) · 수묵 사주 — 무료 사주 풀이</title>
+<link rel="canonical" href="https://ddongsddongs.github.io/cheonmyeong-saju/">
+
+<!-- Open Graph / 공유 카드 -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="천명(天命) · 수묵 사주">
+<meta property="og:title" content="천명(天命) · 수묵 사주 — 내 여덟 글자 펼쳐 보기">
+<meta property="og:description" content="태어난 날과 시각만 넣으면 만세력 원국·오행·오늘의 운·평생 리포트를 기기 안에서 바로 읽어 줍니다. 설치 없이 무료.">
+<meta property="og:image" content="https://ddongsddongs.github.io/cheonmyeong-saju/images/hero.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://ddongsddongs.github.io/cheonmyeong-saju/">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="천명(天命) · 수묵 사주">
+<meta name="twitter:description" content="만세력으로 읽는 나의 사주와 평생 운세. 기기 안에서 계산하고, 입력값은 브라우저에만 저장됩니다.">
+<meta name="twitter:image" content="https://ddongsddongs.github.io/cheonmyeong-saju/images/hero.jpg">
+
+<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@300;400;500;600;700&family=Nanum+Brush+Script&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="web-app.css">
+</head>
+<body>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.4M12 19v2.4M2.6 12h2.4M19 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3L17 7M7 17l-1.7 1.7"/></symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.2" y="3.2" width="7.2" height="7.2" rx="1.6"/><rect x="13.6" y="3.2" width="7.2" height="7.2" rx="1.6"/><rect x="3.2" y="13.6" width="7.2" height="7.2" rx="1.6"/><rect x="13.6" y="13.6" width="7.2" height="7.2" rx="1.6"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.2l2.7 5.7 6.1.8-4.5 4.3 1.1 6.1L12 17.2 6.6 20l1.1-6.1L3.2 9.7l6.1-.8z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20.2s-7.6-4.6-7.6-9.6A4.4 4.4 0 0 1 12 7.8a4.4 4.4 0 0 1 7.6 2.8c0 5-7.6 9.6-7.6 9.6z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.8 20.2c0-3.6 3.2-5.6 7.2-5.6s7.2 2 7.2 5.6"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 5.5L8 12l6.5 6.5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5.5 11.5L12 5l6.5 6.5"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20l.9-4.2L16.4 4.3a1.8 1.8 0 0 1 2.6 0l.7.7a1.8 1.8 0 0 1 0 2.6L8.2 19.1z"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 6.5h15M9.5 6.5V4.6h5v1.9M6.5 6.5l.9 13h9.2l.9-13M10 10v6M14 10v6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 3.5h12v17H6zM9 8h6M9 12h6M9 16h4"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.8" y="10.2" width="14.4" height="9.6" rx="2.1"/><path d="M8.2 10.2V7.8a3.8 3.8 0 0 1 7.6 0v2.4"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15.8V4.2M8.2 7.9L12 4.1l3.8 3.8"/><path d="M5.2 12.6v6.2a1.6 1.6 0 0 0 1.6 1.6h10.4a1.6 1.6 0 0 0 1.6-1.6v-6.2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4.2v11.6M8.2 12.1L12 15.9l3.8-3.8"/><path d="M5.2 19.6h13.6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.4" cy="15.6" r="3.4"/><path d="M10.9 13.2l7.4-7.4M15.6 8.5l2.2 2.2M18 6.1l2.2 2.2"/></symbol>
+</svg>
+
+<div class="paper-grain" aria-hidden="true"></div>
+
+<noscript>
+  <div class="noscript-note">
+    <b>천명(天命) · 수묵 사주</b>
+    <p>이 사주 풀이는 모든 계산을 브라우저 안에서 하므로 JavaScript가 필요합니다. 브라우저 설정에서 JavaScript를 켜고 다시 열어 주세요. 입력한 정보는 어디에도 전송되지 않습니다.</p>
+  </div>
+</noscript>
+
+<!-- ============ 첫 방문 온보딩 ============ -->
+<section class="onboard" id="onboard" hidden aria-labelledby="obTitle">
+  <div class="ob-wrap">
+    <header class="ob-brand">
+      <span class="brand-han">天命</span>
+      <span class="brand-sub">수묵 사주</span>
+    </header>
+    <div class="ob-hero">
+      <h1 class="ob-title" id="obTitle">당신의 여덟 글자를<br>펼쳐 보세요</h1>
+      <p class="ob-lead">태어난 날과 시각만 있으면, 만세력 원국과 오늘의 운, 평생의 흐름을 이 기기 안에서 바로 읽어 드립니다.</p>
+    </div>
+
+    <form class="ob-form" id="obForm" novalidate autocomplete="off">
+      <div class="field">
+        <label class="fl" for="obName">이름 <span class="opt">선택</span></label>
+        <input class="inp" id="obName" type="text" maxlength="20" placeholder="비워 두어도 괜찮아요">
+      </div>
+
+      <div class="field">
+        <label class="fl">성별</label>
+        <div class="seg" id="obGenderSeg">
+          <label><input type="radio" name="obGender" value="M"><span>남성</span></label>
+          <label><input type="radio" name="obGender" value="F"><span>여성</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="fl">달력</label>
+        <div class="seg" id="obCalSeg">
+          <label><input type="radio" name="obCal" value="S" checked><span>양력</span></label>
+          <label><input type="radio" name="obCal" value="L"><span>음력</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="fl">생년월일</label>
+        <div class="date-row ob-date">
+          <select class="inp" id="obYear" aria-label="태어난 해"></select>
+          <select class="inp" id="obMonth" aria-label="태어난 달"></select>
+          <select class="inp" id="obDay" aria-label="태어난 날"></select>
+        </div>
+        <label class="check-line" id="obLeapWrap" hidden><input type="checkbox" id="obLeap"> 윤달입니다</label>
+      </div>
+
+      <div class="field">
+        <label class="fl" for="obHour">태어난 시간</label>
+        <select class="inp" id="obHour"></select>
+        <p class="pillar-note" style="margin-top:6px">시간을 모르면 <b>시간 모름</b>으로 두세요. 시주 없이도 해석의 큰 줄기는 나옵니다.</p>
+      </div>
+
+      <div class="ob-actions">
+        <p class="ob-error" id="obError" role="alert" hidden></p>
+        <button class="btn-primary" type="submit" id="obSubmit">내 사주 펼치기</button>
+        <button class="btn-ghost" type="button" data-action="demo">
+          <svg aria-hidden="true"><use href="#i-star"/></svg>예시 사주로 먼저 체험하기
+        </button>
+      </div>
+
+      <p class="ob-privacy">
+        <svg aria-hidden="true"><use href="#i-lock"/></svg>
+        <span>입력한 이름·생년월일·시각은 <b>이 브라우저(기기) 안에만</b> 저장되며, 서버로 전송되지 않습니다.</span>
+      </p>
+
+      <p class="ob-gate-link">지인 초대코드를 받으셨나요?
+        <button class="link-btn" type="button" data-action="open-gate">초대코드 입력</button>
+      </p>
+    </form>
+
+    <footer class="ob-foot">
+      <button class="link-btn" type="button" data-action="open-legal" data-doc="privacy">개인정보처리방침</button>
+      <span>·</span>
+      <button class="link-btn" type="button" data-action="open-legal" data-doc="terms">이용약관</button>
+      <span>·</span>
+      <button class="link-btn" type="button" data-action="open-legal" data-doc="disclaimer">면책 고지</button>
+    </footer>
+  </div>
+</section>
+
+<!-- ============ 본문 ============ -->
+<div class="app-shell" id="appShell" hidden>
+
+<header class="app-head" id="appHead">
+  <div class="brand">
+    <span class="brand-han">天命</span>
+    <span class="brand-sub">수묵 사주</span>
+  </div>
+  <button class="profile-pill" id="headProfile" type="button" aria-label="내 프로필 관리">
+    <span class="pp-avatar" id="headAvatar">命</span>
+    <span class="pp-text">
+      <b id="headName">내 사주</b>
+      <i id="headMeta">생년월일을 넣어 주세요</i>
+    </span>
+    <svg class="pp-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg>
+  </button>
+</header>
+
+<main id="app">
+  <section class="view" id="view-today" role="tabpanel" aria-labelledby="tab-today"></section>
+  <section class="view" id="view-glance" role="tabpanel" aria-labelledby="tab-glance" hidden></section>
+  <section class="view" id="view-fortune" role="tabpanel" aria-labelledby="tab-fortune" hidden></section>
+  <section class="view" id="view-compat" role="tabpanel" aria-labelledby="tab-compat" hidden></section>
+  <section class="view" id="view-my" role="tabpanel" aria-labelledby="tab-my" hidden></section>
+</main>
+
+<nav class="tabbar" role="tablist" aria-label="주요 화면">
+  <button class="tab is-on" id="tab-today" data-tab="today" role="tab" aria-selected="true" type="button">
+    <svg class="ti" aria-hidden="true"><use href="#i-sun"/></svg><span>오늘</span>
+  </button>
+  <button class="tab" id="tab-glance" data-tab="glance" role="tab" aria-selected="false" type="button">
+    <svg class="ti" aria-hidden="true"><use href="#i-grid"/></svg><span>한눈에</span>
+  </button>
+  <button class="tab" id="tab-fortune" data-tab="fortune" role="tab" aria-selected="false" type="button">
+    <svg class="ti" aria-hidden="true"><use href="#i-star"/></svg><span>전체 운세</span>
+  </button>
+  <button class="tab" id="tab-compat" data-tab="compat" role="tab" aria-selected="false" type="button">
+    <svg class="ti" aria-hidden="true"><use href="#i-heart"/></svg><span>궁합</span>
+  </button>
+  <button class="tab" id="tab-my" data-tab="my" role="tab" aria-selected="false" type="button">
+    <svg class="ti" aria-hidden="true"><use href="#i-user"/></svg><span>MY</span>
+  </button>
+</nav>
+
+<footer class="site-foot">
+  <div class="sf-links">
+    <button type="button" data-action="open-legal" data-doc="privacy">개인정보처리방침</button>
+    <button type="button" data-action="open-legal" data-doc="terms">이용약관</button>
+    <button type="button" data-action="open-legal" data-doc="disclaimer">면책 고지</button>
+    <button type="button" data-action="open-gate" id="footGateBtn">초대코드</button>
+  </div>
+  <p class="sf-note">생년월일과 태어난 시각은 <b>이 브라우저에만 저장</b>되며 외부 서버로 수집하지 않습니다.</p>
+  <p class="sf-note">명리학적 참고 정보이며 의료·법률·투자 판단의 근거가 아닙니다.</p>
+  <p class="sf-copy">天命 · 수묵 사주</p>
+</footer>
+
+</div>
+
+<!-- 리포트 전체 보기 -->
+<div class="overlay" id="reportOverlay" hidden>
+  <div class="ov-head">
+    <button class="round-btn" type="button" data-action="close-report" aria-label="닫기">
+      <svg aria-hidden="true"><use href="#i-back"/></svg>
+    </button>
+    <div class="ov-title">
+      <b>평생 종합운세</b>
+      <span id="ovSub">사주 리포트</span>
+    </div>
+    <button class="round-btn" type="button" data-action="report-top" aria-label="맨 위로">
+      <svg aria-hidden="true"><use href="#i-up"/></svg>
+    </button>
+  </div>
+  <div class="ov-body" id="reportBody"></div>
+</div>
+
+<!-- 바텀 시트 (프로필) -->
+<div class="sheet-wrap" id="sheetWrap" hidden>
+  <div class="sheet-bg" data-action="close-sheet"></div>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-grab" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <h3 id="sheetTitle">제목</h3>
+      <button class="round-btn small" type="button" data-action="close-sheet" aria-label="닫기">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="sheet-body" id="sheetBody"></div>
+    <div class="sheet-foot" id="sheetFoot"></div>
+  </div>
+</div>
+
+<!-- 초대코드 모달 -->
+<div class="modal-wrap" id="gateModal" hidden>
+  <div class="modal-bg" data-action="close-gate"></div>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
+    <div class="modal-head">
+      <h3 id="gateTitle"><svg aria-hidden="true"><use href="#i-key"/></svg>지인 초대코드</h3>
+      <button class="round-btn small" type="button" data-action="close-gate" aria-label="닫기">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <p class="gate-lead">코드를 넣으면 <b>24개 심층 리포트와 궁합 상세 해설</b>이 모두 열립니다.</p>
+      <form id="gateForm" autocomplete="off">
+        <input class="inp gate-input" id="gateCode" type="text" placeholder="초대코드" maxlength="32"
+               autocapitalize="characters" spellcheck="false" aria-label="초대코드">
+        <button class="btn-primary" type="submit" id="gateSubmit">잠금 해제</button>
+      </form>
+      <p class="gate-msg" id="gateMsg" role="status" aria-live="polite"></p>
+      <div class="gate-status" id="gateStatus"></div>
+      <p class="gate-note">
+        입력한 코드는 서버로 보내지 않고 <b>이 기기에서 대조</b>합니다. 코드는 이 브라우저에만 기억되며,
+        브라우저 기록을 지우면 다시 입력해야 합니다.
+      </p>
+      <p class="gate-note dim">심층 리포트 전체 열람은 지인 초대코드로 무료 제공되며, 추후 유료 리포트가 열릴 예정입니다.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 공유 카드 모달 -->
+<div class="modal-wrap" id="shareModal" hidden>
+  <div class="modal-bg" data-action="close-share"></div>
+  <div class="modal share-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+    <div class="modal-head">
+      <h3 id="shareTitle">내 사주 카드</h3>
+      <button class="round-btn small" type="button" data-action="close-share" aria-label="닫기">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <div class="share-preview" id="sharePreview"></div>
+      <div class="btn-row">
+        <button class="btn" type="button" data-action="share-native" id="shareNativeBtn">
+          <svg aria-hidden="true"><use href="#i-share"/></svg>공유하기
+        </button>
+        <button class="btn solid" type="button" data-action="save-card" id="saveCardBtn">
+          <svg aria-hidden="true"><use href="#i-download"/></svg>이미지 저장
+        </button>
+      </div>
+      <p class="gate-note">1080×1350 PNG로 저장됩니다. 저장한 이미지에는 생년월일이 담기지 않아요.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 약관/정책 모달 -->
+<div class="modal-wrap" id="legalModal" hidden>
+  <div class="modal-bg" data-action="close-legal"></div>
+  <div class="modal legal-modal" role="dialog" aria-modal="true" aria-labelledby="legalTitle">
+    <div class="modal-head">
+      <h3 id="legalTitle">약관 및 정책</h3>
+      <button class="round-btn small" type="button" data-action="close-legal" aria-label="닫기">
+        <svg aria-hidden="true"><use href="#i-close"/></svg>
+      </button>
+    </div>
+    <div class="modal-body" id="legalBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script src="saju-engine.js"></script>
+<script src="report-generator.js"></script>
+<script src="access-gate.js"></script>
+<script src="share-card.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
