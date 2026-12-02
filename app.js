@@ -932,6 +932,7 @@
       '<div><p class="score-tone">' + tone.t + '</p>' +
       '<p class="score-desc">' + esc(f.info.tone) + '. ' + tone.d + '</p>' +
       '<div class="kw-row">' + f.keywords.map(function (k) { return '<span class="kw">' + esc(k) + '</span>'; }).join('') + '</div>' +
+      '<p class="score-foot">일진과 나의 용신으로 계산한 오늘의 조화입니다.</p>' +
       '</div></div>';
 
     h += '<div id="cookieCard">' + cookieCardHTML(p, c, t) + '</div>';

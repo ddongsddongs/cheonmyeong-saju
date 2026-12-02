@@ -354,6 +354,7 @@ main#app {
 .ring-num span { font-size: 8.5px; letter-spacing: 0.1em; color: var(--ink-3); }
 .score-tone { font-size: 15px; font-weight: 650; margin: 0 0 5px; letter-spacing: -0.02em; }
 .score-desc { font-size: 12px; color: var(--ink-2); margin: 0; line-height: 1.6; }
+.score-foot { font-size: 10.5px; color: var(--ink-3); margin: 10px 0 0; padding-top: 9px; border-top: 1px solid var(--line); }
 .kw-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 11px; }
 .kw {
   font-size: 10.5px;
@@ -1123,6 +1124,10 @@ select.inp {
 /* 전체 리포트 레이아웃 */
 .report-layout { display: grid; gap: 12px; }
 .report-main, .report-side { display: grid; gap: 12px; align-content: start; min-width: 0; }
+@media (min-width: 960px) {
+  #view-glance { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+  #view-glance > .card:first-child { grid-column: 1 / -1; }
+}
 @media (min-width: 1020px) {
   .report-layout { grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); align-items: start; }
   .hero-title { font-size: 38px; }
