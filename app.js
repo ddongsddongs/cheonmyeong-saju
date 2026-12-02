@@ -26,6 +26,7 @@
   var ELEMS = ['목', '화', '토', '금', '수'];
   var EC = { '목': 'e-목', '화': 'e-화', '토': 'e-토', '금': 'e-금', '수': 'e-수' };
   var SS_SHORT = { '비견': '내 힘', '겁재': '경쟁', '식신': '재주', '상관': '표현', '편재': '큰 재물', '정재': '모으는 돈', '편관': '도전', '정관': '직장', '편인': '직관', '정인': '배움' };
+  var ECMAP = { '목': 'var(--e-mok)', '화': 'var(--e-hwa)', '토': 'var(--e-to)', '금': 'var(--e-geum)', '수': 'var(--e-su)' };
   var JOHU_EASY = { '한랭': '차가운 편', '조열': '뜨거운 편', '청랭': '서늘한 편', '온화': '따뜻한 편', '중온': '무난한 편' };
   var YONG_ACTION = {
     '목': '새로 시작하고 자라나는 기운', '화': '열정을 드러내는 기운', '토': '중심을 잡고 버티는 기운',
@@ -913,7 +914,7 @@
     var spark = '<div class="hero-spark" aria-hidden="true">' + ELEMS.map(function (e) {
       var hgt = Math.max(8, Math.round(46 * (c.elements.pct[e] / maxPct)));
       return '<i class="' + (e === yong ? 'on' : '') + '" style="height:' + hgt + 'px;' +
-        (e === yong ? 'background:var(--e-' + e + ')' : '') + '"></i>';
+        (e === yong ? 'background:' + ECMAP[e] : '') + '"></i>';
     }).join('') + '</div>';
 
     var h = '';

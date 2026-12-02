@@ -237,7 +237,7 @@ main#app {
 .view { display: grid; gap: 12px; animation: viewIn 0.28s ease both; }
 @keyframes viewIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
 
-.grid2 { display: grid; gap: 12px; }
+.grid2 { display: grid; gap: 12px; align-items: start; }
 @media (min-width: 760px) { .grid2 { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 
 /* ---------------- 카드 ---------------- */
