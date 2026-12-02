@@ -578,14 +578,14 @@ var ReportGenerator = (function () {
   function sec08(chart) {
     var g = chart.gyeokguk;
     var caps = {
-      '정관격': '100', '편관격': '95', '정재격': '92', '편재격': '96', '식신격': '90', '상관격': '94',
-      '정인격': '88', '편인격': '86', '건록격': '90', '양인격': '93'
-    }[g.name] || '88';
+      '정관격': '아주 큰', '편관격': '큰', '정재격': '단단한', '편재격': '큰', '식신격': '든든한', '상관격': '큰',
+      '정인격': '든든한', '편인격': '깊은', '건록격': '단단한', '양인격': '날카로운'
+    }[g.name] || '든든한';
     var h = '';
-    h += EASY('타고난 성향과 그릇(격국)은 "내 재능이 어디로 쓰일 때 가장 커지는가"를 알려 줘요. 이 사주는 <b>' + (g.easy || g.name) + '</b>이고, 그릇의 크기는 100점 만점에 <b>' + caps + '점</b> 정도예요.');
+    h += EASY('타고난 성향과 그릇(격국)은 "내 재능이 어디로 쓰일 때 가장 커지는가"를 알려 줘요. 이 사주는 <b>' + (g.easy || g.name) + '</b>이고, 그릇이 <b>' + caps + '</b> 편이에요.');
     h += LEAD('격국(格局)은 사주의 <b>그릇</b>이에요. 태어난 달의 기운 가운데 밖으로 드러난 글자를 기준으로 정하고, 큰 재능이 어디로 쓰이는지를 말해 줘요.');
     h += P('이 사주는 월지 <b>' + B[g.monthBranch] + '</b> 속에 숨은 기운 가운데 <b>' + S[g.stem] + '</b>이 밖으로 드러나 <b>' + g.name + '</b>을 이뤘어요(' + g.level + ' 투출). ' + g.desc);
-    h += P('그릇의 크기를 가늠해 보면 <b>' + caps + '점</b> 정도예요. 이 그릇은 ' + ({
+    h += P('그릇의 결을 보면 <b>' + caps + ' 그릇</b>이에요. 이 그릇은 ' + ({
       '정관격': '조직과 제도 안에서 오래 쌓아 올릴 때 가장 크게 열려요. 반대로 틀 밖으로 나가면 힘을 쓰기 어려워요.',
       '편관격': '난이도 높은 현장과 위기 상황에서 커져요. 편한 자리에 오래 있으면 오히려 답답해져요.',
       '정재격': '한 우물을 파서 쌓을 때 가장 안정적으로 커져요. 급하게 크게 벌이려 하면 그릇이 깨져요.',
@@ -605,7 +605,8 @@ var ReportGenerator = (function () {
     var j = chart.johu;
     var ys = chart.yongsin;
     var h = '';
-    h += EASY('사주의 온도(조후)는 몸과 마음이 어느 계절에 놓여 있는지를 뜻해요. 이 사주는 <b>' + JOHU_EASY[j.temp] + '(' + j.temp + ')</b>이라 ' + (j.need ? '따뜻한 기운을 곁에 두면 훨씬 편안해져요.' : '계절의 변화에 몸이 잘 적응하는 편이에요.'));
+    var needWord = j.need === '화' ? '따뜻한 기운(火)' : j.need === '수' ? '서늘한 그늘과 물기(水)' : j.need ? j.need + '(' + E.ELEM_HAN[j.need] + ')' : '';
+    h += EASY('사주의 온도(조후)는 몸과 마음이 어느 계절에 놓여 있는지를 뜻해요. 이 사주는 <b>' + JOHU_EASY[j.temp] + '(' + j.temp + ')</b>이라 ' + (j.need ? josa(needWord, '을/를') + ' 곁에 두면 훨씬 편안해져요.' : '계절의 변화에 몸이 잘 적응하는 편이에요.'));
     h += LEAD('조후(調候)는 사주의 <b>온도감</b>이에요. 태어난 달의 계절과 오행의 차고 뜨거움을 보고, 이 사주가 데워져야 하는지 식혀야 하는지 봐요.');
     h += P('이 사주는 <b>' + JOHU_EASY[j.temp] + '(' + j.temp + ')</b>이에요. ' + j.desc);
     h += P('열기를 세어 보면 화(火)의 기운이 ' + chart.elements.score['화'].toFixed(1) + ', 수(水)의 기운이 ' + chart.elements.score['수'].toFixed(1) + '이에요. ' +
@@ -1020,16 +1021,27 @@ var ReportGenerator = (function () {
 
   function sec23(chart, today) {
     var sj = chart.samjae;
-    var upcoming = sj.upcoming;
-    var next = upcoming.filter(function (y) { return y >= today.y; }).slice(0, 3);
+    var win = E.samjaeWindowOf ? E.samjaeWindowOf(sj.branches, today.y) : null;
+    var currentStart = null;
+    // 지금이 삼재 3년 안인지 확인 (시작년이 올해·작년·재작년)
+    for (var k = 0; k < 3; k++) {
+      var cand = E.samjaeWindowOf(sj.branches, today.y - k);
+      if (cand && cand[0] === today.y - k) { currentStart = cand[0]; break; }
+    }
+    var next = win;
     var h = '';
-    h += EASY('삼재는 12년마다 3년씩 오는 조심 구간이에요. 나쁜 일이 반드시 오는 게 아니라 "욕심을 줄이면 잘 지나가는 때"예요.' + (next.length ? ' 이 사주는 <b>' + next.join(' · ') + '년</b>이 다음 삼재예요.' : ''));
+    var when = currentStart ? '지금(' + currentStart + '~' + (currentStart + 2) + '년)이 삼재 구간이에요' :
+      (next ? '다음 삼재는 <b>' + next[0] + '~' + next[2] + '년</b>이에요' : '');
+    h += EASY('삼재는 12년마다 3년씩 오는 조심 구간이에요. 나쁜 일이 반드시 오는 게 아니라 "욕심을 줄이면 잘 지나가는 때"예요. ' + when + '.');
     h += LEAD('삼재(三災)는 12년마다 3년간 찾아오는 구간이에요. 나쁜 일이 반드시 오는 것이 아니라, <b>욕심을 부리면 탈이 나는 때</b>로 읽어요.');
     h += P('이 사주는 ' + E.BRANCH_KO[chart.pillars.year.branch] + '(' + B[chart.pillars.year.branch] + ')년생으로 <b>' + brKo(sj.group) + '(' + sj.group + ')</b> 무리에 속해요. 이 띠의 삼재는 <b>' + sj.branches.map(function (b) { return B[b]; }).join(' · ') + '년</b>에 오는데, 우리말로는 <b>' + sj.branches.map(function (b) { return E.BRANCH_KO[b]; }).join(' · ') + '년</b>이에요.');
-    if (next.length) {
-      h += P('가장 가까운 삼재는 <b>' + next.join(' · ') + '년</b>이에요. ' + next.map(function (y, i) {
-        return y + '년(' + (i === 0 ? '들삼재' : i === 1 ? '눌삼재' : '날삼재') + ')';
-      }).join(', ') + '의 3년이에요. 들삼재는 새로운 일이 들어오고, 눌삼재는 눌러 앉아 견디는 때, 날삼재는 빠져나가는 때예요.');
+    if (currentStart) {
+      h += P('올해가 <b>' + currentStart + '~' + (currentStart + 2) + '년</b> 삼재 안에 있어요. ' + currentStart + '년(들삼재), ' + (currentStart + 1) + '년(눌삼재), ' + (currentStart + 2) + '년(날삼재) 순서로 흘러요. 들삼재는 새로운 일이 들어오고, 눌삼재는 눌러 앉아 견디는 때, 날삼재는 빠져나가는 때예요.');
+    }
+    if (next) {
+      h += P('가장 가까운 삼재는 <b>' + next[0] + ' · ' + next[1] + ' · ' + next[2] + '년</b>이에요(3년 연속). ' + next[0] + '년(들삼재), ' + next[1] + '년(눌삼재), ' + next[2] + '년(날삼재) 순서예요.');
+    } else {
+      h += P('앞으로 12년 안에는 삼재 3년이 새로 오지 않는 편안한 구간이에요. 대신 이 기간에 다음 삼재를 대비해 기초를 다져 두면 좋아요.');
     }
     h += P('삼재의 3년은 <b>크게 벌이지 않는 것</b>이 원칙이에요. 큰 투자, 큰 이사, 큰 보증은 이 3년을 피하고, 이미 가진 것을 다지며 몸과 관계를 정비하세요. 반대로 삼재를 잘 넘긴 사람은 그 뒤 9년이 크게 열려요.');
     h += P('삼재는 띠(년지)를 기준으로 보지만, 실제 체감은 <b>배우자 자리와의 관계</b>에서 결정돼요. 같은 삼재라도 배우자 자리와 부딪히는 해는 더 크게 느껴지고, 끌어당기는 해는 무난히 지나가요.');

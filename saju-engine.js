@@ -695,8 +695,9 @@ var SajuEngine = (function () {
   function samjaeOf(yearBranch, baseYear) {
     var g = samhapGroup(yearBranch);
     var names = ['申子辰', '巳酉丑', '寅午戌', '亥卯未'];
+    // 삼재: 신자진생→인묘진, 사유축생→해자축, 인오술생→신유술, 해묘미생→사오미
     var groups = {
-      '申子辰': [5, 6, 7], '巳酉丑': [2, 3, 4], '寅午戌': [11, 0, 1], '亥卯未': [8, 9, 10]
+      '申子辰': [2, 3, 4], '巳酉丑': [11, 0, 1], '寅午戌': [8, 9, 10], '亥卯未': [5, 6, 7]
     };
     var key = g.name.indexOf('수') >= 0 ? '申子辰' : (g.name.indexOf('금') >= 0 ? '巳酉丑' : (g.name.indexOf('화') >= 0 ? '寅午戌' : '亥卯未'));
     var bs = groups[key];
@@ -706,6 +707,21 @@ var SajuEngine = (function () {
       if (bs.indexOf(b) >= 0) years.push(y);
     }
     return { group: key, branches: bs, years: years, upcoming: years.filter(function (v) { return v >= baseYear; }) };
+  }
+
+  // 연속 3년이 모두 삼재 지지인지 확인하고, fromYear 이후 첫 삼재 3년을 찾는다.
+  function samjaeWindowOf(branches, fromYear) {
+    function allIn(y) {
+      for (var k = 0; k < 3; k++) {
+        var b = ((y + k - 4) % 12 + 12) % 12;
+        if (branches.indexOf(b) < 0) return false;
+      }
+      return true;
+    }
+    for (var y = fromYear; y <= fromYear + 13; y++) {
+      if (allIn(y)) return [y, y + 1, y + 2];
+    }
+    return null;
   }
 
   /* ---------- 궁합 ---------- */
@@ -964,6 +980,7 @@ var SajuEngine = (function () {
     sipseongOf: sipseongOf,
     unsungOf: unsungOf,
     samhapGroup: samhapGroup,
+    samjaeWindowOf: samjaeWindowOf,
     ELEM_DIR: ELEM_DIR, ELEM_COLOR: ELEM_COLOR,
     SIPSUNG_DAY_TEXT: SIPSUNG_DAY_TEXT
   };
