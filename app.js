@@ -313,17 +313,6 @@
       '<svg aria-hidden="true"><use href="#i-key"/></svg>' + (label || '지인 초대코드 입력') + '</button>';
   }
 
-  function lockCardHTML(opts) {
-    opts = opts || {};
-    return '<div class="lock-card">' +
-      '<div class="lock-art" aria-hidden="true"><span>命</span></div>' +
-      '<h3>' + esc(opts.title || '여기부터는 지인 전용입니다') + '</h3>' +
-      '<p>' + esc(opts.desc || '지인 초대코드를 넣으면 24개 심층 리포트와 궁합 전체를 모두 무료로 볼 수 있어요.') + '</p>' +
-      '<div class="lock-actions">' + gateButtonHTML(opts.label) +
-      '<span class="lock-note">추후 유료 리포트 오픈 예정</span></div>' +
-      '</div>';
-  }
-
   function renderGateStatus() {
     var el = $('#gateStatus');
     if (!el) return;
