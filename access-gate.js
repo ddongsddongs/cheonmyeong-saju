@@ -1,5 +1,5 @@
 /* ============================================================
-   천명(天命) · 수묵 사주 — access-gate.js  (2단계)
+   담묵사주(淡墨) — access-gate.js  (2단계)
    무료 열람 / 지인 초대코드 잠금 해제를 담당하는 어댑터.
 
    설계 원칙
@@ -147,9 +147,9 @@ var AccessGate = (function () {
      ※ 서버 검증으로 바꿀 때도 생년월일·이름은 절대 함께 보내지 않는다. 코드만 보낸다.
   ------------------------------------------------------------- */
   function verifyRemote(code) {
-    if (typeof window === 'undefined' || !window.CHEONMYEONG_ACCESS_ENDPOINT) return Promise.resolve(null);
+    if (typeof window === 'undefined' || !window.DAMMUK_ACCESS_ENDPOINT) return Promise.resolve(null);
     try {
-      return fetch(window.CHEONMYEONG_ACCESS_ENDPOINT, {
+      return fetch(window.DAMMUK_ACCESS_ENDPOINT, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ code: code })
