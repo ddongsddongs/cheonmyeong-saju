@@ -318,7 +318,7 @@
     return '<div class="lock-card">' +
       '<div class="lock-art" aria-hidden="true"><span>命</span></div>' +
       '<h3>' + esc(opts.title || '여기부터는 지인 전용입니다') + '</h3>' +
-      '<p>' + esc(opts.desc || '지인 초대코드를 넣으면 24개 심층 리포트와 궁합 상세 해설을 모두 무료로 읽을 수 있어요.') + '</p>' +
+      '<p>' + esc(opts.desc || '지인 초대코드를 넣으면 24개 심층 리포트와 궁합 전체를 모두 무료로 볼 수 있어요.') + '</p>' +
       '<div class="lock-actions">' + gateButtonHTML(opts.label) +
       '<span class="lock-note">추후 유료 리포트 오픈 예정</span></div>' +
       '</div>';
@@ -329,7 +329,7 @@
     if (!el) return;
     if (G.isUnlocked()) {
       el.innerHTML = '<div class="gate-ok"><svg aria-hidden="true"><use href="#i-check"/></svg>' +
-        '<div><b>' + esc(G.state().label) + ' 인증됨</b><span>심층 리포트 전체와 궁합 상세 해설이 열려 있습니다.</span></div>' +
+        '<div><b>' + esc(G.state().label) + ' 인증됨</b><span>심층 리포트 24개와 궁합 전체가 열려 있습니다.</span></div>' +
         '<button class="link-btn" type="button" data-action="lock-again">해제</button></div>';
     } else {
       el.innerHTML = '<div class="gate-free"><b>지금은 무료 이용 중</b><span>오늘 · 한눈에 · 무료 리포트 3개를 읽을 수 있습니다.</span></div>';
@@ -515,7 +515,7 @@
         '<h4>1. 서비스 내용</h4>' +
         '<p>“천명(天命) 수묵 사주”는 생년월일시를 바탕으로 만세력 원국, 오행, 오늘의 운, 평생 리포트를 보여 주는 <b>무료 참고용 웹앱</b>입니다. 설치가 필요 없고, 접속만으로 이용할 수 있습니다.</p>' +
         '<h4>2. 무료 이용과 초대코드</h4>' +
-        '<p>오늘 탭, 한눈에 탭, 무료 리포트 3개(타고난 기질, 10년 흐름, 재물운)는 누구나 무료로 볼 수 있습니다. 나머지 심층 리포트와 궁합 상세 해설은 지인 초대코드로 열립니다. 코드는 양도·판매할 수 없으며, 운영자는 사정에 따라 코드를 바꾸거나 유료 이용을 도입할 수 있습니다.</p>' +
+        '<p>오늘 탭, 한눈에 탭, 무료 리포트 3개(타고난 기질, 10년 흐름, 재물운)는 누구나 무료로 볼 수 있습니다. 나머지 심층 리포트 21개와 궁합 탭 전체(점수·등급·해설)는 지인 초대코드로 열립니다. 코드는 양도·판매할 수 없으며, 운영자는 사정에 따라 코드를 바꾸거나 유료 이용을 도입할 수 있습니다.</p>' +
         '<h4>3. 이용자의 의무</h4>' +
         '<ul><li>타인의 생년월일 등 정보를 입력할 때는 본인의 동의를 받아야 합니다.</li>' +
         '<li>서비스를 복제·변조하거나 자동화된 방법으로 과도하게 접속해 운영을 방해해서는 안 됩니다.</li></ul>' +
@@ -1191,8 +1191,8 @@
       '<div class="sec-head"><h2>이용 권한</h2><span class="hint">' + (G.isUnlocked() ? '전체 열람' : '무료 이용 중') + '</span></div>' +
       '<div class="gate-card-row">' +
       (G.isUnlocked()
-        ? '<span class="gc-icon ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>' + esc(G.state().label) + ' 인증됨</b><span>24개 리포트와 궁합 상세 해설이 모두 열려 있습니다.</span></div>'
-        : '<span class="gc-icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><b>무료 리포트 3개 이용 중</b><span>심층 21개와 궁합 상세 해설은 지인 초대코드로 열립니다.</span></div>') +
+        ? '<span class="gc-icon ok"><svg aria-hidden="true"><use href="#i-check"/></svg></span><div><b>' + esc(G.state().label) + ' 인증됨</b><span>24개 리포트와 궁합 전체(점수·등급·해설)가 모두 열려 있습니다.</span></div>'
+        : '<span class="gc-icon"><svg aria-hidden="true"><use href="#i-lock"/></svg></span><div><b>무료 리포트 3개 이용 중</b><span>심층 21개와 궁합 전체는 지인 초대코드로 열립니다.</span></div>') +
       '</div>' +
       '<div class="btn-row">' +
       (G.isUnlocked()
@@ -1429,7 +1429,7 @@
       return '<section class="rep-sec rep-sec-locked" id="' + s.id + '">' +
         '<h3 class="rep-h">' + s.emoji + ' ' + esc(s.title) + '</h3>' +
         '<div class="rep-locked-note">' + lockBadgeHTML('초대코드 전용') +
-        '<p>이 항목은 지인 초대코드를 넣으면 바로 열립니다. 초대코드 하나로 24개 심층 리포트와 궁합 상세 해설을 모두 무료로 읽을 수 있어요.</p>' +
+        '<p>이 항목은 지인 초대코드를 넣으면 바로 열립니다. 초대코드 하나로 24개 심층 리포트와 궁합 전체를 모두 볼 수 있어요.</p>' +
         gateButtonHTML('초대코드 입력') +
         '<span class="lock-note">추후 유료 리포트 오픈 예정</span></div></section>';
     }).join('');
