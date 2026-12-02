@@ -658,7 +658,7 @@ main#app {
 /* ---------------- 일간 상징 ---------------- */
 .ilgan-card { position: relative; overflow: hidden; }
 .ilgan-mark {
-  position: absolute; right: 22px; top: 52px;
+  position: absolute; right: 18px; bottom: 4px; top: auto;
   font-family: var(--font-serif);
   font-size: 84px; font-weight: 600;
   color: var(--emerald); opacity: 0.07;
