@@ -912,7 +912,8 @@
     ELEMS.forEach(function (e) { if (c.elements.pct[e] > maxPct) maxPct = c.elements.pct[e]; });
     var spark = '<div class="hero-spark" aria-hidden="true">' + ELEMS.map(function (e) {
       var hgt = Math.max(8, Math.round(46 * (c.elements.pct[e] / maxPct)));
-      return '<i class="' + (e === yong ? 'on' : '') + '" style="height:' + hgt + 'px"></i>';
+      return '<i class="' + (e === yong ? 'on' : '') + '" style="height:' + hgt + 'px;' +
+        (e === yong ? 'background:var(--e-' + e + ')' : '') + '"></i>';
     }).join('') + '</div>';
 
     var h = '';
