@@ -870,10 +870,10 @@
       '<div class="cookie-stage">' +
       '<button class="cookie' + (opened ? ' is-open' : '') + '" type="button" data-action="crack-cookie" aria-label="오늘의 포춘쿠키 깨기">' +
       '<svg viewBox="0 0 100 96" aria-hidden="true">' +
-      '<g class="half left"><path d="M50 8c-12 0-22 4-28 12-4 6-5 13-3 20 2 8 7 13 11 22 3 6 5 14 4 22l16 4z" fill="var(--amber)" opacity="0.92"/></g>' +
-      '<g class="half right"><path d="M50 8c12 0 22 4 28 12 4 6 5 13 3 20-2 8-7 13-11 22-3 6-5 14-4 22l-16 4z" fill="var(--amber)" opacity="0.92"/></g>' +
-      '<g fill="#8A5A18" opacity="0.55"><circle cx="35" cy="30" r="3.4"/><circle cx="62" cy="42" r="3.1"/><circle cx="38" cy="56" r="2.8"/><circle cx="57" cy="68" r="2.4"/></g>' +
-      '<g class="crumb" fill="var(--amber)"><circle cx="20" cy="38" r="2.2"/><circle cx="80" cy="30" r="1.8"/><circle cx="72" cy="74" r="2"/><circle cx="28" cy="70" r="1.6"/></g>' +
+      '<g class="half left"><path d="M50 10a38 38 0 0 0 0 76l-6-9 7-9-7-10 7-9-7-10 7-9-7-10z" fill="var(--amber)" opacity="0.95"/></g>' +
+      '<g class="half right"><path d="M50 10a38 38 0 0 1 0 76l6-9-7-9 7-10-7-9 7-10-7-9 7-10z" fill="var(--amber)" opacity="0.95"/></g>' +
+      '<g fill="#8A5A18" opacity="0.5"><circle cx="33" cy="32" r="3.2"/><circle cx="62" cy="40" r="2.9"/><circle cx="35" cy="58" r="2.7"/><circle cx="58" cy="70" r="2.3"/></g>' +
+      '<g class="crumb" fill="var(--amber)"><circle cx="16" cy="36" r="2.2"/><circle cx="84" cy="30" r="1.8"/><circle cx="76" cy="72" r="2"/><circle cx="22" cy="70" r="1.6"/></g>' +
       '</svg></button>' +
       (opened
         ? '<div class="cookie-phrase"><span class="cp-tag">오늘의 한마디</span><p>' + esc(phrase) + '</p></div>'
@@ -1518,7 +1518,7 @@
       var stem = cc ? E.STEMS[cc.pillars.day.stem] : '?';
       return '<div class="person' + (on ? ' is-on' : '') + '" data-action="switch-profile" data-id="' + esc(p.id) + '" role="button" tabindex="0">' +
         '<span class="person-avatar">' + stem + '</span>' +
-        '<div><b>' + esc(p.name || '이름 없음') + (on ? ' <span style="color:var(--emerald);font-weight:600">· 내 사주</span>' : '') + '</b>' +
+        '<div><b>' + esc(p.name || '이름 없음') + (on ? ' <i style="font-style:normal;color:var(--emerald);font-weight:600">· 내 사주</i>' : '') + '</b>' +
         '<span>' + birthFull(p) + ' · ' + esc(p.relation || '가족') + '</span></div>' +
         '<span class="p-actions">' +
         '<button class="icon-btn" type="button" data-action="edit-profile" data-id="' + esc(p.id) + '" aria-label="수정"><svg><use href="#i-pen"/></svg></button>' +

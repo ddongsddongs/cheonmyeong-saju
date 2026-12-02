@@ -97,6 +97,9 @@ svg { display: block; }
 .app-head {
   position: sticky;
   top: 0;
+  max-width: 1080px;
+  margin: 0 auto;
+  width: 100%;
   z-index: 40;
   display: flex;
   align-items: center;
@@ -550,6 +553,10 @@ main#app {
 }
 .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
   padding: 12px 14px;
   border-radius: 13px;
   border: 1px solid var(--line-2);
@@ -558,6 +565,7 @@ main#app {
   font: inherit; font-size: 13px; font-weight: 600;
   cursor: pointer;
 }
+.btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .btn.solid { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 .btn.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
 
@@ -834,6 +842,7 @@ main#app {
 .person.is-on { border-color: color-mix(in srgb, var(--emerald) 42%, var(--line)); background: var(--emerald-wash); }
 .person-avatar {
   width: 38px; height: 38px; border-radius: 11px;
+  overflow: hidden;
   display: grid; place-items: center;
   background: var(--card); border: 1px solid var(--line);
   font-family: var(--font-serif); font-size: 15px; color: var(--ink-2);

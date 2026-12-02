@@ -485,7 +485,6 @@ var ShareCard = (function () {
 
     return Promise.all([fontsReady.catch(function () { }), imgReady]).then(function () {
       drawBackground(ctx, ELEM_COLOR[data.dayElem] || EMERALD);
-      drawWatermark(ctx);
       drawContent(ctx, data);
       return canvas;
     });
