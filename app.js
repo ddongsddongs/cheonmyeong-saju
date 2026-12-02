@@ -874,12 +874,14 @@
       '<div class="key-card"><span class="kc-label">온도<em>조후</em></span><div><div class="kc-value">' + (JOHU_EASY[c.johu.temp] || c.johu.temp) + ' <span class="dim" style="font-weight:400;font-size:11px">필요한 기운 ' + (c.johu.need || '없음') + '</span></div><p>' + esc(c.johu.desc) + '</p></div></div>' +
       '</div></div>';
 
-    h += '<div class="card lock-teaser">' +
-      '<div class="lt-top">' + lockBadgeHTML('심층 잠금') + '<span class="lt-count">' + (R.SECTIONS.length - G.FREE_SECTIONS.length) + '개 리포트</span></div>' +
-      '<h3>같은 원국, 더 깊은 해설</h3>' +
-      '<p>초년·중년·말년운, 평생운 그래프, 10년 대운, 2027년 월별 운세, 격국·조후·용신, 신살과 삼재까지 — 지인 초대코드로 모두 열립니다.</p>' +
-      gateButtonHTML('초대코드로 전체 열기') +
-      '</div>';
+    if (!G.isUnlocked()) {
+      h += '<div class="card lock-teaser">' +
+        '<div class="lt-top">' + lockBadgeHTML('심층 잠금') + '<span class="lt-count">' + (R.SECTIONS.length - G.FREE_SECTIONS.length) + '개 리포트</span></div>' +
+        '<h3>같은 원국, 더 깊은 해설</h3>' +
+        '<p>초년·중년·말년운, 평생운 그래프, 10년 대운, 2027년 월별 운세, 격국·조후·용신, 신살과 삼재까지 — 지인 초대코드로 모두 열립니다.</p>' +
+        gateButtonHTML('초대코드로 전체 열기') +
+        '</div>';
+    }
 
     $('#view-glance').innerHTML = h;
   }
@@ -902,10 +904,11 @@
     });
 
     var chips = R.SECTIONS.map(function (s, i) {
+      var unlocked = G.isUnlocked();
       var free = G.isSectionFree(s.id);
-      return '<button class="chip' + (s.id === 's05' ? ' is-hot' : '') + (free ? ' is-free' : ' is-locked') + '" type="button" data-action="open-report" data-sec="' + s.id + '">' +
+      return '<button class="chip' + (s.id === 's05' ? ' is-hot' : '') + (unlocked ? '' : (free ? ' is-free' : ' is-locked')) + '" type="button" data-action="open-report" data-sec="' + s.id + '">' +
         '<span class="ce">' + s.emoji + '</span><span class="ct">' + esc(s.title) + '</span>' +
-        (free ? '<span class="chip-free">무료</span>' : '<span class="chip-lock" aria-label="잠금"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>') +
+        (unlocked ? '' : (free ? '<span class="chip-free">무료</span>' : '<span class="chip-lock" aria-label="잠금"><svg aria-hidden="true"><use href="#i-lock"/></svg></span>')) +
         '</button>';
     }).join('');
 
