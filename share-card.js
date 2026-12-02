@@ -21,6 +21,9 @@ var ShareCard = (function () {
   function loadImage(src) {
     return new Promise(function (resolve) {
       var img = new Image();
+      // 다른 호스트(CDN·미러)에서 이미지를 받아도 캔버스가 오염되지 않도록 CORS로 요청한다.
+      // 같은 출처에서는 그대로 동작하고, CORS가 막힌 호스트에서는 배경만 생략된다.
+      try { img.crossOrigin = 'anonymous'; } catch (e) { /* 무시 */ }
       img.onload = function () { resolve(img); };
       img.onerror = function () { resolve(null); };
       img.src = src;
