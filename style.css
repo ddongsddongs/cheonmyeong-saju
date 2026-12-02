@@ -71,6 +71,18 @@
 
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
+
+/* 오행 포인트 컬러 (글자색 · 막대) */
+.e-목 { color: var(--e-mok); }
+.e-화 { color: var(--e-hwa); }
+.e-토 { color: var(--e-to); }
+.e-금 { color: var(--e-geum); }
+.e-수 { color: var(--e-su); }
+.elem-목 { background: var(--e-mok); }
+.elem-화 { background: var(--e-hwa); }
+.elem-토 { background: var(--e-to); }
+.elem-금 { background: var(--e-geum); }
+.elem-수 { background: var(--e-su); }
 html, body { margin: 0; padding: 0; }
 html { -webkit-text-size-adjust: 100%; }
 body {
