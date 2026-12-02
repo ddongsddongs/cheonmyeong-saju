@@ -1560,6 +1560,7 @@
     }
 
     updateHeader();
+    hideOnboarding();
     setTab(state.tab, { keepScroll: true });
     renderGateStatus();
 
