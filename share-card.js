@@ -256,7 +256,12 @@ var ShareCard = (function () {
     var qr;
     try { qr = QR.encode(text); } catch (e) { return false; }
     if (!qr) return false;
-    var n = qr.size, quiet = 4, cell = size / (n + quiet * 2);
+    var n = qr.size, quiet = 4;
+    // 모듈을 정수 픽셀로 그려 흐림 없이 또렷하게 만든다 (스캔 인식률).
+    var cell = Math.max(2, Math.floor(size / (n + quiet * 2)));
+    var qs = cell * (n + quiet * 2);
+    var ox = x + Math.floor((size - qs) / 2);
+    var oy = y + Math.floor((size - qs) / 2);
     ctx.save();
     ctx.fillStyle = '#FFFFFF';
     ctx.fillRect(x, y, size, size);
@@ -264,7 +269,7 @@ var ShareCard = (function () {
     for (var r = 0; r < n; r++) {
       for (var c = 0; c < n; c++) {
         if (qr.mod[r][c] === 1) {
-          ctx.fillRect(x + (c + quiet) * cell, y + (r + quiet) * cell, cell + 0.6, cell + 0.6);
+          ctx.fillRect(ox + (c + quiet) * cell, oy + (r + quiet) * cell, cell, cell);
         }
       }
     }
@@ -444,22 +449,22 @@ var ShareCard = (function () {
     ctx.stroke();
     ctx.restore();
 
-    var qrSize = 156;
-    drawQR(ctx, data.url || SITE_URL, 100, 1082, qrSize);
+    var qrSize = 200;
+    drawQR(ctx, data.url || SITE_URL, 92, 1060, qrSize);
 
     ctx.textAlign = 'left';
     ctx.fillStyle = INK;
     ctx.font = '600 32px ' + SERIF;
-    ctx.fillText('담묵사주', 288, 1124);
+    ctx.fillText('담묵사주', 316, 1124);
     ctx.fillStyle = INK_SOFT;
     ctx.font = '400 21px ' + SANS;
-    ctx.fillText('내 여덟 글자, 오늘의 포춘', 288, 1158);
+    ctx.fillText('내 여덟 글자, 오늘의 포춘', 316, 1158);
     ctx.fillStyle = accent;
     ctx.font = '600 20px ' + SANS;
-    ctx.fillText(SITE_LABEL, 288, 1192);
+    ctx.fillText(SITE_LABEL, 316, 1184);
     ctx.fillStyle = INK_FAINT;
     ctx.font = '400 17px ' + SANS;
-    ctx.fillText('QR을 찍으면 바로 열립니다 · 무료', 288, 1222);
+    ctx.fillText('QR을 찍으면 바로 열립니다 · 무료', 316, 1216);
 
     // 모서리 워터마크
     ctx.save();
