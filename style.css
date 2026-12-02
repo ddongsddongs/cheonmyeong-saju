@@ -189,7 +189,7 @@ svg { display: block; }
 /* ---------------- 상단 4탭 세그먼트 ---------------- */
 .tabseg-wrap {
   position: sticky;
-  top: calc(env(safe-area-inset-top) + 50px);
+  top: calc(env(safe-area-inset-top) + 58px);
   z-index: 35;
   padding: 0 16px 8px;
   background: linear-gradient(to bottom, var(--bg) 62%, transparent);
